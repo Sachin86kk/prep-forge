@@ -33,7 +33,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         p=urllib.parse.urlsplit(self.path).path
         if p=='/health':return self.send(200,{'ok':True})
-        if p=='/api/health':return self.send(200,{'ready':bool(BASE),'mode':'remote' if BASE else 'unconfigured'})
+        if p=='/api/health':return self.send(200,{'ready':bool(BASE and os.getenv('RUNNER_ACCESS_CODE')),'mode':'remote' if BASE else 'unconfigured'})
+        if p in ('/catalog.js','/v2.js','/v2.css'):
+            raw=(ROOT/p[1:]).read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type','text/css; charset=utf-8' if p.endswith('.css') else 'application/javascript; charset=utf-8')
+            self.send_header('Content-Length',str(len(raw)))
+            self.send_header('X-Content-Type-Options','nosniff')
+            self.send_header('Cache-Control','no-cache')
+            self.end_headers()
+            self.wfile.write(raw)
+            return
         if p not in ('/','/index.html'):return self.send(404,{'error':'Not found'})
         raw=HTML.encode();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(raw)));self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(raw)
     def do_POST(self):
