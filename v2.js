@@ -42,4 +42,3 @@ revision=function(){originalRevision()};
 choosePattern=function(i){filterPattern(patterns[i])};
 navItems[1][2]='Problemset';
 navItems[0][2]='Dashboard';
-render();checkEngine();
