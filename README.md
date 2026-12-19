@@ -14,3 +14,6 @@ Company practice questions are representative, not verified leaked questions. Pr
 
 ## V3 studio
 75 native exercises (25 new scenario-based), 175 public examples. Monaco 0.52.2 (CDN) provides language highlighting and local completion suggestions, not full Java/C++ language servers. Pyodide 0.27.7 runs Python in a browser worker, not a secure server-side judge. Java/C++ require remote Judge0 configuration. External entries support personal cases and link to official submission; selected entries link to original native variants. CDN access is required for enhanced editor and Python runtime. Native judge cases are public practice tests.
+
+## V4 question details
+75 native exercises, 225 public cases, explicit constraints, explanations and progressive hints. 57 independent study guides for selected external problems (171 original illustrative examples). The other 3,972 external catalog entries remain links only. External examples are function-style and not official judge inputs. Use Detailed practice filter to access all 132 detailed entries. External submissions open the official site. No proprietary problem statement or official test suite is copied.
