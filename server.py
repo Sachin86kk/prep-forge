@@ -34,7 +34,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         p=urllib.parse.urlsplit(self.path).path
         if p=='/health':return self.send(200,{'ok':True})
         if p=='/api/health':return self.send(200,{'ready':bool(BASE and os.getenv('RUNNER_ACCESS_CODE')),'mode':'remote' if BASE else 'unconfigured'})
-        if p in ('/catalog.js','/v2.js','/v2.css'):
+        if p in ('/catalog.js','/v2.js','/v2.css','/v3.js','/v3.css','/python-worker.js'):
             raw=(ROOT/p[1:]).read_bytes()
             self.send_response(200)
             self.send_header('Content-Type','text/css; charset=utf-8' if p.endswith('.css') else 'application/javascript; charset=utf-8')
