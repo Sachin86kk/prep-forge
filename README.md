@@ -11,3 +11,6 @@ Company practice questions are representative, not verified leaked questions. Pr
 
 ## Catalog V2
 4,029 unique external problem IDs: 3,248 free, 781 premium. Titles, slugs, difficulty, tags and snapshot acceptance rates from https://github.com/nazanindev/leetcode-solution-map (data/problems.json blob 4702023418d54bd944f99451aa254e17f12c7068), MIT license included in CATALOG-LICENSE.txt. LeetCode owns its problem content; this project is independent and links to the original. No external statements or proprietary tests are copied. External progress is self-reported; native cases can be judged when a remote sandbox is configured. Pattern categories are heuristics. No premium access is bypassed. The catalog is a snapshot, not a live sync. All data and drafts are browser-local.
+
+## V3 studio
+75 native exercises (25 new scenario-based), 175 public examples. Monaco 0.52.2 (CDN) provides language highlighting and local completion suggestions, not full Java/C++ language servers. Pyodide 0.27.7 runs Python in a browser worker, not a secure server-side judge. Java/C++ require remote Judge0 configuration. External entries support personal cases and link to official submission; selected entries link to original native variants. CDN access is required for enhanced editor and Python runtime. Native judge cases are public practice tests.
