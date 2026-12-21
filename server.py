@@ -67,7 +67,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         p=urllib.parse.urlsplit(self.path).path
         if p=='/health':return self.send(200,{'ok':True})
         if p=='/api/health':return self.send(200,{'ready':bool((BASE or RAPID_KEY) and ACCESS),'personalKeyAllowed':ALLOW_PERSONAL,'mode':'shared' if (BASE or RAPID_KEY) and ACCESS else 'personal' if ALLOW_PERSONAL else 'unconfigured'})
-        if p in ('/catalog.js','/v2.js','/v2.css','/v3.js','/v3.css','/python-worker.js','/guides.js','/v4.js','/design-hld.js','/design-lld.js','/design-concepts.js','/design.js','/design.css'):
+        if p in ('/catalog.js','/v2.js','/v2.css','/v3.js','/v3.css','/python-worker.js','/guides.js','/v4.js','/design-hld.js','/design-lld.js','/design-concepts.js','/design.js','/design.css','/lld-solutions-a.js','/lld-solutions-b.js','/hld-deep-a.js','/hld-deep-b.js','/design-plus.js'):
             raw=(ROOT/p[1:]).read_bytes()
             self.send_response(200)
             self.send_header('Content-Type','text/css; charset=utf-8' if p.endswith('.css') else 'application/javascript; charset=utf-8')
