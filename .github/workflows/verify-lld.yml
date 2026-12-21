@@ -1,0 +1,19 @@
+name: Verify authored LLD examples
+on:
+  push:
+    branches: [prepforge-design-deep-dive]
+    paths:
+      - 'lld-solutions-*.js'
+      - 'verify_design.py'
+      - '.github/workflows/verify-lld.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run trusted examples
+        run: python3 verify_design.py
