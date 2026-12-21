@@ -1,0 +1,19 @@
+name: Verify compiler connection
+on:
+  push:
+    branches: [prepforge-remember-compiler]
+    paths:
+      - 'server.py'
+      - 'verify_compiler_connection.py'
+      - '.github/workflows/verify-compiler.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install 'cryptography>=46,<49'
+      - run: python3 verify_compiler_connection.py
